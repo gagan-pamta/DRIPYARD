@@ -1,0 +1,75 @@
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.deps.json
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.AssemblyReference.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfoInputs.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfo.cs
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.CoreCompileInputs.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.947037A6.Up2Date
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\refint\Dripyard.DataAccess.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\ref\Dripyard.DataAccess.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.AssemblyReference.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfoInputs.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfo.cs
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.CoreCompileInputs.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.deps.json
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.947037A6.Up2Date
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\refint\Dripyard.DataAccess.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\ref\Dripyard.DataAccess.dll
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.deps.json
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.dll
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.pdb
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.dll
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.pdb
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.AssemblyReference.cache
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfoInputs.cache
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfo.cs
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.CoreCompileInputs.cache
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.947037A6.Up2Date
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.dll
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\refint\Dripyard.DataAccess.dll
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.pdb
+E:\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\ref\Dripyard.DataAccess.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.deps.json
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.AssemblyReference.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfoInputs.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfo.cs
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.CoreCompileInputs.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.947037A6.Up2Date
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\refint\Dripyard.DataAccess.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.DataAccess\obj\Debug\net8.0\ref\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.deps.json
+D:\DRIPYARD\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.DataAccess.pdb
+D:\DRIPYARD\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.dll
+D:\DRIPYARD\Dripyard.DataAccess\bin\Debug\net8.0\Dripyard.Models.pdb
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.AssemblyReference.cache
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfoInputs.cache
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.AssemblyInfo.cs
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.csproj.CoreCompileInputs.cache
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.947037A6.Up2Date
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\refint\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\Dripyard.DataAccess.pdb
+D:\DRIPYARD\Dripyard.DataAccess\obj\Debug\net8.0\ref\Dripyard.DataAccess.dll

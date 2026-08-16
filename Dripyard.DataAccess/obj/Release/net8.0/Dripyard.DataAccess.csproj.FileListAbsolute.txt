@@ -1,0 +1,15 @@
+D:\DRIPYARD\Dripyard.DataAccess\bin\Release\net8.0\Dripyard.DataAccess.deps.json
+D:\DRIPYARD\Dripyard.DataAccess\bin\Release\net8.0\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\bin\Release\net8.0\Dripyard.DataAccess.pdb
+D:\DRIPYARD\Dripyard.DataAccess\bin\Release\net8.0\Dripyard.Models.dll
+D:\DRIPYARD\Dripyard.DataAccess\bin\Release\net8.0\Dripyard.Models.pdb
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.csproj.AssemblyReference.cache
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.AssemblyInfoInputs.cache
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.AssemblyInfo.cs
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.csproj.CoreCompileInputs.cache
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.947037A6.Up2Date
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\refint\Dripyard.DataAccess.dll
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\Dripyard.DataAccess.pdb
+D:\DRIPYARD\Dripyard.DataAccess\obj\Release\net8.0\ref\Dripyard.DataAccess.dll

@@ -1,0 +1,57 @@
+﻿@model int
+
+<style>
+    .confirmation-container {
+        background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+    }
+
+    .confirmation-header {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #28a745;
+    }
+
+    .confirmation-message {
+        font-size: 1.2rem;
+        color: #555;
+    }
+
+    .order-number {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #007bff;
+        margin-top: 1rem;
+    }
+
+    .confirmation-image {
+        width: 40%;
+        max-width: 300px;
+        height: auto;
+        border-radius: 1rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+</style>
+
+<div class="container d-flex justify-content-center">
+    <div class="col-md-10 col-lg-8 confirmation-container text-center">
+        <img src="~/images/confirmation/Confirmation.png" alt="Order Confirmed" class="confirmation-image" />
+
+        <div class="confirmation-header">
+            Thank you for your purchase!
+        </div>
+
+        <div class="confirmation-message mt-3">
+            We've successfully received your order. A confirmation email will be sent to you shortly.<br />
+            Your support means everything to us. You’re officially a part of the Dripyard family 💎
+        </div>
+
+        <div class="order-number">
+           Your Order Number: #@Model
+        </div>
+    </div>
+</div>

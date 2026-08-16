@@ -1,0 +1,60 @@
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.deps.json
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.AssemblyReference.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.GeneratedMSBuildEditorConfig.editorconfig
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfoInputs.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfo.cs
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.CoreCompileInputs.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\refint\Dripyard.Models.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.Models\obj\Debug\net8.0\ref\Dripyard.Models.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.AssemblyReference.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfoInputs.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfo.cs
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.CoreCompileInputs.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.deps.json
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\refint\Dripyard.Models.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.Models\obj\Debug\net8.0\ref\Dripyard.Models.dll
+E:\Ecom Website\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.deps.json
+E:\Ecom Website\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.dll
+E:\Ecom Website\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.pdb
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.AssemblyReference.cache
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.GeneratedMSBuildEditorConfig.editorconfig
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfoInputs.cache
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfo.cs
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.CoreCompileInputs.cache
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.dll
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\refint\Dripyard.Models.dll
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.pdb
+E:\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\ref\Dripyard.Models.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.deps.json
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.AssemblyReference.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfoInputs.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfo.cs
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.CoreCompileInputs.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\refint\Dripyard.Models.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Models\obj\Debug\net8.0\ref\Dripyard.Models.dll
+D:\DRIPYARD\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.deps.json
+D:\DRIPYARD\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.dll
+D:\DRIPYARD\Dripyard.Models\bin\Debug\net8.0\Dripyard.Models.pdb
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.AssemblyReference.cache
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfoInputs.cache
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.AssemblyInfo.cs
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.csproj.CoreCompileInputs.cache
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.dll
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\refint\Dripyard.Models.dll
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\Dripyard.Models.pdb
+D:\DRIPYARD\Dripyard.Models\obj\Debug\net8.0\ref\Dripyard.Models.dll

@@ -1,0 +1,157 @@
+@model IEnumerable<Dripyard.Models.OrderHeader>
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<style>
+    .order-card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    
+    .order-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .status-badge {
+        font-size: 0.85rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .status-approved {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .status-processing {
+        background-color: #cce5ff;
+        color: #004085;
+    }
+
+    .status-shipped {
+        background-color: #e2e3e5;
+        color: #383d41;
+    }
+
+    .payment-approved {
+        background-color: #d1ecf1;
+        color: #0c5460;
+    }
+
+    .payment-pending {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .payment-delayed {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="card shadow-lg rounded-4 border-0">
+        <!-- Header -->
+        <div class="card-header bg-dark text-light d-flex justify-content-between align-items-center rounded-top-4">
+            <h4 class="mb-0">
+                <i class="fa fa-history me-2"></i>&nbsp;Order History
+            </h4>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-sm rounded-pill shadow-sm px-3">
+                <i class="fa fa-arrow-left me-1"></i> Continue Shopping
+            </a>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+            @if (!Model.Any())
+            {
+                <div class="text-center text-muted py-5">
+                    <i class="fas fa-shopping-bag fa-3x mb-3"></i>
+                    <h5>You haven't placed any orders yet</h5>
+                    <p class="text-muted">Start shopping to see your order history here</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Start Shopping</a>
+                </div>
+            }
+            else
+            {
+                @foreach (var order in Model)
+                {
+                    <div class="order-card card mb-3 border">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <!-- Order Info -->
+                                <div class="col-md-8">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h5 class="mb-1">Order #@order.Id</h5>
+                                            <p class="text-muted mb-2">
+                                                <i class="far fa-calendar me-1"></i> 
+                                                Placed on @order.OrderDate.ToString("dd MMM yyyy, HH:mm")
+                                            </p>
+                                        </div>
+                                        <div class="text-end">
+                                            <h4 class="text-primary mb-0">Rs. @order.OrderTotal.ToString("N2")</h4>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex gap-2 flex-wrap mb-3">
+                                        <span class="status-badge @(order.OrderStatus.ToLower() switch {
+                                            "pending" => "status-pending",
+                                            "approved" => "status-approved", 
+                                            "processing" => "status-processing",
+                                            "shipped" => "status-shipped",
+                                            _ => "status-pending"
+                                        })">
+                                            <i class="fas fa-info-circle me-1"></i>@order.OrderStatus
+                                        </span>
+                                        <span class="status-badge @(order.PaymentStatus.ToLower() switch {
+                                            "approved" => "payment-approved",
+                                            "pending" => "payment-pending",
+                                            "delayed" => "payment-delayed",
+                                            _ => "payment-pending"
+                                        })">
+                                            <i class="fas fa-credit-card me-1"></i>@order.PaymentStatus
+                                        </span>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(order.TrackingNumber))
+                                    {
+                                        <div class="text-muted small">
+                                            <i class="fas fa-truck me-1"></i>
+                                            Tracking: @order.TrackingNumber (@order.Carrier)
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="col-md-4 text-end mt-3 mt-md-0">
+                                    <div class="btn-group-vertical d-grid gap-2">
+                                        <a asp-action="OrderDetails" asp-route-orderId="@order.Id" 
+                                           class="btn btn-outline-primary btn-sm rounded-pill">
+                                            <i class="fas fa-eye me-1"></i> View Details
+                                        </a>
+                                        
+                                        @if (order.PaymentStatus.ToLower() == "approved")
+                                        {
+                                            <a asp-action="DownloadReceipt" asp-route-orderId="@order.Id" 
+                                               class="btn btn-outline-success btn-sm rounded-pill">
+                                                <i class="fas fa-download me-1"></i> Download Receipt
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

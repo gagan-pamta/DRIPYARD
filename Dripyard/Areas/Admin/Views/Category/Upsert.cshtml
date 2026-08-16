@@ -1,0 +1,70 @@
+﻿@model Dripyard.Models.Category
+@{
+    ViewData["Title"] = "Upsert";
+    var title = Model.Id != 0 ? "Edit Category" : "Add New Category";
+}
+
+<div class="col-9 border-bottom">
+    <h2 class="text-primary">@title</h2>
+</div>
+    <form method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @if(Model.Id!=0)
+        {
+            <input type="hidden" asp-for="Id" />
+        }
+        <div class="form-group row m-2 p-2">
+            <div class="col-4">
+                <label asp-for="Name"></label>
+            </div>
+            <div class="col-8">
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+    <div class="form-group row m-2 p-2">
+        <div class="col-4">
+            <label asp-for="ImageUrl"></label>
+        </div>
+        <div class="col-8">
+            <input type="file" name="files" id="imageId" class="form-control" />
+        </div>
+    </div>
+    @if (Model.Id != 0)
+    {
+        <div class="form-group row m-2 p-2">
+            <img src="@Model.ImageUrl" />
+        </div>
+    }
+        <div class="form-group row m-2 p-2">
+            <div class="col-8 offset-4">
+                @if(Model.Id!=0)
+                {
+                    <partial name="_EditAndBackToListButtons" />
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col">
+                            <button type="submit" class="btn btn-success form-control" onclick="return ValData()">Save</button>
+                        </div>
+                        <div class="col">
+                            <a asp-action="Index" class="btn btn-info form-control">Back To List</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </form>
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function ValData()
+        {
+            if(document.getElementById("imageId").value==""){
+                swal("Error","Please Select The Image!!","error");
+            }
+        }
+    </script>
+}

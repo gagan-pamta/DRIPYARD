@@ -1,0 +1,12 @@
+D:\DRIPYARD\Dripyard.Utility\bin\Release\net8.0\Dripyard.Utility.deps.json
+D:\DRIPYARD\Dripyard.Utility\bin\Release\net8.0\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\bin\Release\net8.0\Dripyard.Utility.pdb
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.csproj.AssemblyReference.cache
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.GeneratedMSBuildEditorConfig.editorconfig
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.AssemblyInfoInputs.cache
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.AssemblyInfo.cs
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.csproj.CoreCompileInputs.cache
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\refint\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\Dripyard.Utility.pdb
+D:\DRIPYARD\Dripyard.Utility\obj\Release\net8.0\ref\Dripyard.Utility.dll

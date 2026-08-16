@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Dripyard.Models.Product>
+@using System.Globalization
+@{
+    ViewData["Title"] = "ByCategory";
+    var inr = new CultureInfo("en-IN");
+}
+<style>
+    .btn-dripyard {
+        background-color: #2c3e50;
+        color: #fff;
+        border: none;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-dripyard:hover {
+            background-color: #1a252f; /* slightly darker on hover */
+            color: #f5c06b; /* optional: light gold hover text to match hover links */
+        }
+    .products-header {
+        background-color: #2c3e50; /* Same color as the heading for uniformity */
+        padding: 10px 0; /* Reduced vertical padding for a smaller header */
+        text-align: center; /* Center the text */
+        border-radius: 8px; /* Slight rounded corners for a modern look */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow to lift the section */
+        margin-bottom: 15px; /* Reduced space between this section and the next content */
+    }
+
+    .products-heading {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 2rem; /* Slightly smaller font size for the heading */
+        font-weight: 600;
+        color: white; /* White text for contrast against the dark background */
+        margin: 0; /* Remove default margin */
+        position: relative;
+    }
+
+        .products-heading:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -6px; /* Adjusted to fit well */
+            width: 50px; /* Slightly shorter underline */
+            height: 3px; /* Thicker for more prominence */
+            background: #f39c12; /* Bright, classy gold color */
+            transform: translateX(-50%);
+        }
+</style>
+<br />
+<br />
+<div class="products-header">
+    <h2 class="products-heading">@Model.FirstOrDefault()?.Category.Name</h2>
+</div>
+<br />
+
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+            <div class="card" style="border:0px;">
+                <img src="@product.ImageUrl" class="card-img-top rounded uniform-img" />
+                <div class="pl-1">
+                    <p class="card-title h5"><b style="color:#2c3e50">@product.Name</b></p>
+                </div>
+                <div style="padding-left:5px;">
+                    <p>MRP: <strike><b>@product.MRP.ToString("C", inr)</b></strike></p>
+                </div>
+                <div style="padding-left:5px;">
+                    <p style="color:maroon">Our Price: <b>@product.Price.ToString("C", inr)</b></p>
+                </div>
+                <div>
+                    <a asp-action="Details" class="btn btn-dripyard form-control rounded" asp-route-id="@product.Id">Details</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

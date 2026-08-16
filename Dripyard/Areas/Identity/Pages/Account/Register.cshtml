@@ -1,0 +1,131 @@
+﻿@page
+@using Dripyard.Utility
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="d-flex justify-content-center mb-4">
+    <div class="btn-group" role="group">
+        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+        {
+            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="submit" class="btn btn-light" name="provider" value="Google" title="Log in using your Google account">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" style="max-width: 100px; height: auto;" />
+                    </button>
+                    <button type="submit" class="btn btn-light" name="provider" value="Facebook" title="Log in using your Facebook account">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Logo" style="max-width: 50px; height: auto;" />
+                    </button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div>
+                <p>
+                    There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">
+                        article
+                        about setting up this ASP.NET application to support logging in via external services
+                    </a>.<br />
+                </p>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="text-center my-3" style=" font-size: 1.5rem;">
+    <span>OR</span>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <h2 class="text-center mb-4">Create a New Account</h2>
+                    <hr />
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control form-control-lg" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                        <label asp-for="Input.Email">Email</label>
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Name" class="form-control form-control-lg" aria-required="true" placeholder="name" />
+                        <label asp-for="Input.Name">Name</label>
+                        <span asp-validation-for="Input.Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.StreetAddress" class="form-control form-control-lg" aria-required="true" placeholder="Street address" />
+                        <label asp-for="Input.StreetAddress">Street Address</label>
+                        <span asp-validation-for="Input.StreetAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.State" class="form-control form-control-lg" aria-required="true" placeholder="State" />
+                        <label asp-for="Input.State">State</label>
+                        <span asp-validation-for="Input.State" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.City" class="form-control form-control-lg" aria-required="true" placeholder="City" />
+                        <label asp-for="Input.City">City</label>
+                        <span asp-validation-for="Input.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.PostalCode" class="form-control form-control-lg" aria-required="true" placeholder="Postal Code" />
+                        <label asp-for="Input.PostalCode">Postal Code</label>
+                        <span asp-validation-for="Input.PostalCode" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.PhoneNumber" class="form-control form-control-lg" aria-required="true" placeholder="Phone number" />
+                        <label asp-for="Input.PhoneNumber">Phone Number</label>
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" class="form-control form-control-lg" autocomplete="new-password" aria-required="true" placeholder="Password" />
+                        <label asp-for="Input.Password">Password</label>
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.ConfirmPassword" class="form-control form-control-lg" autocomplete="new-password" aria-required="true" placeholder="Confirm Password" />
+                        <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    @if (User.IsInRole(SD.Role_Admin))
+                    {
+                        <div class="form-floating mb-3">
+                            <select asp-for="Input.CompanyId" asp-items="Model.Input.CompanyList" class="form-control form-control-lg">
+                                <option value="">Select Company</option>
+                            </select>
+                            <label asp-for="Input.CompanyId">Company</label>
+                            <span asp-validation-for="Input.CompanyId" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select asp-for="Input.Role" asp-items="Model.Input.RoleList" class="form-control form-control-lg">
+                                <option value="">Select Role</option>
+                            </select>
+                            <label asp-for="Input.Role">Role</label>
+                            <span asp-validation-for="Input.Role" class="text-danger"></span>
+                        </div>
+                    }
+
+                    <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary mt-4">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

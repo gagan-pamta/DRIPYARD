@@ -1,0 +1,60 @@
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.deps.json
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.AssemblyReference.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.GeneratedMSBuildEditorConfig.editorconfig
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfoInputs.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfo.cs
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.CoreCompileInputs.cache
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\refint\Dripyard.Utility.dll
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.pdb
+E:\Msc IT Final Project\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\ref\Dripyard.Utility.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.deps.json
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.AssemblyReference.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.GeneratedMSBuildEditorConfig.editorconfig
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfoInputs.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfo.cs
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.CoreCompileInputs.cache
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\refint\Dripyard.Utility.dll
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.pdb
+D:\ASP.NET Core\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\ref\Dripyard.Utility.dll
+E:\Ecom Website\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.deps.json
+E:\Ecom Website\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.dll
+E:\Ecom Website\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.pdb
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.AssemblyReference.cache
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.GeneratedMSBuildEditorConfig.editorconfig
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfoInputs.cache
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfo.cs
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.CoreCompileInputs.cache
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.dll
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\refint\Dripyard.Utility.dll
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.pdb
+E:\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\ref\Dripyard.Utility.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.deps.json
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.AssemblyReference.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.GeneratedMSBuildEditorConfig.editorconfig
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfoInputs.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfo.cs
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.CoreCompileInputs.cache
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\refint\Dripyard.Utility.dll
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.pdb
+D:\Ecom Website (2)\Ecom Website\Ecom Website\Dripyard.Utility\obj\Debug\net8.0\ref\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.deps.json
+D:\DRIPYARD\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\bin\Debug\net8.0\Dripyard.Utility.pdb
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.AssemblyReference.cache
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.GeneratedMSBuildEditorConfig.editorconfig
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfoInputs.cache
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.AssemblyInfo.cs
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.csproj.CoreCompileInputs.cache
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\refint\Dripyard.Utility.dll
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\Dripyard.Utility.pdb
+D:\DRIPYARD\Dripyard.Utility\obj\Debug\net8.0\ref\Dripyard.Utility.dll

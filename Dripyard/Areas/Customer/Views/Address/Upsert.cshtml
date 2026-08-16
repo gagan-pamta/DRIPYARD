@@ -1,0 +1,80 @@
+﻿@model Dripyard.Models.UserAddress
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                @(Model.Id == 0 ? "Add New Address" : "Edit Address")
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" asp-controller="Address" asp-action="Upsert">
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ApplicationUserId" />
+
+                <!-- NAME -->
+                <div class="form-group mb-2">
+                    <label>Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <!-- PHONE -->
+                <div class="form-group mb-2">
+                    <label>Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <!-- STREET -->
+                <div class="form-group mb-2">
+                    <label>Street Address</label>
+                    <input asp-for="StreetAddress" id="address" placeholder="Enter the Street Address" class="form-control" />
+                </div>
+
+                <!-- CITY -->
+                <div class="form-group mb-2">
+                    <label>City</label>
+                    <input asp-for="City" id="city" placeholder="Enter the City" class="form-control" />
+                </div>
+
+                <!-- STATE -->
+                <div class="form-group mb-2">
+                    <label>State</label>
+                    <input asp-for="State" id="state" placeholder="Enter the State" class="form-control" />
+                </div>
+
+                <!-- POSTAL -->
+                <div class="form-group mb-3">
+                    <label>Postal Code</label>
+                    <input asp-for="PostalCode" id="pincode" placeholder="Enter the Postal Code" class="form-control" />
+                </div>
+
+                <input type="hidden" id="lat">
+                <input type="hidden" id="lng">
+
+                <!-- BUTTON -->
+                <div class="d-flex justify-content-end">
+
+                    <button type="submit"
+                            class="btn @(Model.Id == 0 ? "btn-success" : "btn-primary")">
+                        @(Model.Id == 0 ? "Save Address" : "Update Address")
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/currentlocation.js"></script>
+}

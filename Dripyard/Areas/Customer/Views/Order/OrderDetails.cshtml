@@ -1,0 +1,248 @@
+@model Dripyard.Models.OrderHeader
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+@{
+    var orderDetails = ViewBag.OrderDetails as IEnumerable<Dripyard.Models.OrderDetail>;
+}
+
+<style>
+    .product-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        background-color: #f8f8f8;
+        padding: 4px;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-badge {
+        font-size: 0.85rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .status-approved {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .status-processing {
+        background-color: #cce5ff;
+        color: #004085;
+    }
+
+    .status-shipped {
+        background-color: #e2e3e5;
+        color: #383d41;
+    }
+
+    .payment-approved {
+        background-color: #d1ecf1;
+        color: #0c5460;
+    }
+
+    .payment-pending {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .payment-delayed {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .receipt-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .info-card {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid #007bff;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="card shadow-lg rounded-4 border-0">
+        <!-- Header -->
+        <div class="card-header bg-dark text-light d-flex justify-content-between align-items-center rounded-top-4">
+            <h4 class="mb-0">
+                <i class="fa fa-file-invoice me-2"></i>&nbsp;Order Details #@Model.Id
+            </h4>
+            <div>
+                <a asp-action="OrderHistory" class="btn btn-outline-light btn-sm rounded-pill shadow-sm px-3 me-2">
+                    <i class="fa fa-arrow-left me-1"></i> Back to Orders
+                </a>
+                @if (Model.PaymentStatus.ToLower() == "approved")
+                {
+                    <a asp-action="DownloadReceipt" asp-route-orderId="@Model.Id" 
+                       class="btn btn-success btn-sm rounded-pill shadow-sm px-3">
+                        <i class="fas fa-download me-1"></i> Download Receipt
+                    </a>
+                }
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+            <div class="row">
+                <!-- Order Summary -->
+                <div class="col-lg-8">
+                    <!-- Order Status -->
+                    <div class="info-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-info-circle me-2"></i>Order Status
+                        </h5>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="status-badge @(Model.OrderStatus.ToLower() switch {
+                                "pending" => "status-pending",
+                                "approved" => "status-approved", 
+                                "processing" => "status-processing",
+                                "shipped" => "status-shipped",
+                                _ => "status-pending"
+                            })">
+                                <i class="fas fa-shopping-cart me-1"></i>@Model.OrderStatus
+                            </span>
+                            <span class="status-badge @(Model.PaymentStatus.ToLower() switch {
+                                "approved" => "payment-approved",
+                                "pending" => "payment-pending",
+                                "delayed" => "payment-delayed",
+                                _ => "payment-pending"
+                            })">
+                                <i class="fas fa-credit-card me-1"></i>@Model.PaymentStatus
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="info-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-box me-2"></i>Order Items
+                        </h5>
+                        @if (orderDetails != null && orderDetails.Any())
+                        {
+                            @foreach (var item in orderDetails)
+                            {
+                                <div class="row align-items-center mb-3 pb-3 border-bottom">
+                                    <div class="col-auto">
+                                        <img src="@item.Product.ImageUrl" class="product-img" alt="@item.Product.Name" />
+                                    </div>
+                                    <div class="col">
+                                        <h6 class="mb-1">@item.Product.Name</h6>
+                                        <p class="text-muted mb-0 small">
+                                            Quantity: @item.Count × Rs. @item.Price.ToString("N2") = 
+                                            <strong>Rs. @((item.Count * item.Price).ToString("N2"))</strong>
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted">No order details found.</p>
+                        }
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="info-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-truck me-2"></i>Shipping Information
+                        </h5>
+                        @if (!string.IsNullOrEmpty(Model.TrackingNumber))
+                        {
+                            <div class="mb-2">
+                                <strong>Tracking Number:</strong> @Model.TrackingNumber
+                            </div>
+                            <div class="mb-2">
+                                <strong>Carrier:</strong> @Model.Carrier
+                            </div>
+                        }
+                        <div class="mb-2">
+                            <strong>Expected Delivery:</strong> @Model.ShippingDate.ToString("dd MMM yyyy")
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer & Payment Info -->
+                <div class="col-lg-4">
+                    <!-- Customer Information -->
+                    <div class="info-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user me-2"></i>Customer Information
+                        </h5>
+                        <div class="mb-2">
+                            <strong>Name:</strong> @Model.Name
+                        </div>
+                        <div class="mb-2">
+                            <strong>Email:</strong> @Model.ApplicationUser.Email
+                        </div>
+                        <div class="mb-2">
+                            <strong>Phone:</strong> @Model.PhoneNumber
+                        </div>
+                        <div class="mb-2">
+                            <strong>Address:</strong><br>
+                            @Model.StreetAddress<br>
+                            @Model.City, @Model.State @Model.PostalCode
+                        </div>
+                    </div>
+
+                    <!-- Payment Information -->
+                    <div class="info-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-credit-card me-2"></i>Payment Information
+                        </h5>
+                        <div class="mb-2">
+                            <strong>Order Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy, HH:mm")
+                        </div>
+                        @if (Model.PaymentDate != DateTime.MinValue)
+                        {
+                            <div class="mb-2">
+                                <strong>Payment Date:</strong> @Model.PaymentDate.ToString("dd MMM yyyy, HH:mm")
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.TransactionId))
+                        {
+                            <div class="mb-2">
+                                <strong>Transaction ID:</strong> @Model.TransactionId
+                            </div>
+                        }
+                        <div class="mb-2">
+                            <strong>Total Amount:</strong> 
+                            <span class="text-primary fs-5">Rs. @Model.OrderTotal.ToString("N2")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Receipt Preview -->
+            @if (Model.PaymentStatus.ToLower() == "approved")
+            {
+                <div class="receipt-section text-center">
+                    <h5 class="mb-3">
+                        <i class="fas fa-receipt me-2"></i>Payment Receipt Available
+                    </h5>
+                    <p class="mb-4">Download your official payment receipt for this order.</p>
+                    <a asp-action="DownloadReceipt" asp-route-orderId="@Model.Id" 
+                       class="btn btn-light btn-lg rounded-pill px-4">
+                        <i class="fas fa-download me-2"></i> Download Receipt
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1298 @@
+﻿@* @model Dripyard.Models.ViewModels.ShoppingCartVM
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<style>
+
+    body {
+        background: #f5f6fa;
+    }
+
+    .cart-wrapper {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .cart-card {
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        background: #fff;
+    }
+
+    .cart-header {
+        background: #212529;
+        color: white;
+        padding: 22px 30px;
+    }
+
+        .cart-header h3 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+    .continue-btn {
+        border-radius: 50px;
+        padding: 10px 18px;
+        font-weight: 600;
+    }
+
+    .cart-item {
+        padding: 28px;
+        transition: 0.3s;
+        border-bottom: 1px solid #ececec;
+    }
+
+        .cart-item:hover {
+            background: #fafafa;
+        }
+
+    .cart-img-box {
+        width: 130px;
+        height: 130px;
+        border-radius: 18px;
+        background: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .cart-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .price-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 15px;
+        border-radius: 50px;
+        background: #f4f6f9;
+        margin-top: 10px;
+    }
+
+    .qty-badge {
+        background: #212529;
+        color: white;
+        border-radius: 30px;
+        padding: 4px 12px;
+        font-size: 14px;
+    }
+
+    .item-total {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #198754;
+        margin: 0;
+    }
+
+    .action-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: 0.25s;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+    .summary-card {
+        border-radius: 20px;
+        background: #f8f9fc;
+        padding: 28px;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    .summary-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .total-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 22px;
+        border-radius: 18px;
+        background: white;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .checkout-btn {
+        border-radius: 14px;
+        padding: 14px;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: .3px;
+    }
+
+    .select-all-box {
+        background: #f8f9fa;
+        padding: 18px 28px;
+        border-bottom: 1px solid #ececec;
+    }
+
+    .empty-cart {
+        padding: 80px 20px;
+    }
+
+        .empty-cart i {
+            font-size: 70px;
+            opacity: .5;
+        }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    @@media(max-width:768px) {
+
+        .cart-item {
+            padding: 20px;
+        }
+
+        .cart-img-box {
+            width: 100px;
+            height: 100px;
+            margin: auto;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+        }
+
+        .summary-card {
+            margin-top: 20px;
+        }
+    }
+
+</style>
+
+<form method="post"
+      asp-action="SummarySelectedProducts"
+      asp-controller="Cart">
+
+    @Html.AntiForgeryToken()
+
+    <div class="container cart-wrapper">
+
+        <div class="cart-card">
+
+            <!-- HEADER -->
+
+            <div class="cart-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <h3>
+                    <i class="fa fa-shopping-cart me-2"></i>
+                    Shopping Cart
+                </h3>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-light continue-btn">
+
+                    <i class="fa fa-arrow-left me-2"></i>
+                    Continue Shopping
+                </a>
+
+            </div>
+
+            @if (Model.ListCart.Count() > 0)
+            {
+                <div class="select-all-box">
+
+                    <div class="form-check">
+
+                        <input type="checkbox"
+                               id="selectAll"
+                               class="form-check-input" />
+
+                        <label class="form-check-label fw-bold ms-2">
+
+                            Select All Products
+
+                        </label>
+
+                    </div>
+
+                </div>
+            }
+
+            @if (Model.ListCart.Count() == 0)
+            {
+                <div class="empty-cart text-center">
+
+                    <i class="fas fa-shopping-cart text-muted"></i>
+
+                    <h3 class="mt-4 fw-bold">
+                        Your cart is empty
+                    </h3>
+
+                    <p class="text-muted">
+                        Add products to continue shopping.
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-dark rounded-pill px-4 mt-3">
+
+                        Start Shopping
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="row g-0">
+
+                    <!-- PRODUCTS -->
+
+                    <div class="col-lg-8">
+
+                        @foreach (var list in Model.ListCart)
+                        {
+                            <div class="cart-item cart-item-row">
+
+                                <div class="row align-items-center">
+
+                                    <!-- LEFT -->
+
+                                    <div class="col-md-2 text-center mb-3 mb-md-0">
+
+                                        <input type="checkbox"
+                                               class="product-checkbox form-check-input"
+                                               name="selectedProducts"
+                                               value="@list.Id" />
+
+                                    </div>
+
+                                    <!-- IMAGE -->
+
+                                    <div class="col-md-3 text-center mb-3 mb-md-0">
+
+                                        <div class="cart-img-box mx-auto">
+
+                                            <img src="@list.Product.ImageUrl"
+                                                 class="cart-img"
+                                                 alt="@list.Product.Name" />
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- INFO -->
+
+                                    <div class="col-md-4">
+
+                                        <div class="product-title">
+                                            @list.Product.Name
+                                        </div>
+
+                                        <div class="price-box">
+
+                                            <span>
+                                                ₹ @list.Price
+                                            </span>
+
+                                            <span class="qty-badge">
+                                                Qty : @list.Count
+                                            </span>
+
+                                        </div>
+
+                                        <p class="item-total mt-3">
+                                            ₹ @(list.Price * list.Count)
+                                        </p>
+
+                                    </div>
+
+                                    <!-- BUTTONS -->
+
+                                    <div class="col-md-3">
+
+                                        <div class="d-flex justify-content-md-end justify-content-center gap-2 mt-3 mt-md-0">
+
+                                            <a asp-action="minus"
+                                               asp-route-id="@list.Id"
+                                               class="btn btn-primary action-btn">
+
+                                                <i class="fas fa-minus"></i>
+
+                                            </a>
+
+                                            <a asp-action="plus"
+                                               asp-route-id="@list.Id"
+                                               class="btn btn-primary action-btn">
+
+                                                <i class="fas fa-plus"></i>
+
+                                            </a>
+
+                                            <a asp-action="delete"
+                                               asp-route-id="@list.Id"
+                                               class="btn btn-danger action-btn">
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- SUMMARY -->
+
+                    <div class="col-lg-4">
+
+                        <div class="summary-card h-100">
+
+                            <div class="summary-title">
+                                Order Summary
+                            </div>
+
+                            <div class="total-box">
+
+                                <div>
+
+                                    <div class="text-muted">
+                                        Total Amount
+                                    </div>
+
+                                    <h4 class="fw-bold mb-0">
+                                        ₹ <span id="txtOrderTotal">
+                                        @Model.OrderHeader.OrderTotal
+                                    </span>
+                                </h4>
+
+                            </div>
+
+                            <i class="fas fa-wallet fa-2x text-success"></i>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span class="text-muted">
+                                    Delivery
+                                </span>
+
+                                <span class="fw-semibold text-success">
+                                    FREE
+                                </span>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+
+                                <span class="text-muted">
+                                    Estimated Delivery
+                                </span>
+
+                                <span class="fw-semibold">
+                                    7-14 Days
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <p id="selectionError"
+                           class="text-danger text-center"
+                           style="display:none;">
+
+                            Please select at least one product!
+
+                        </p>
+
+                        <button type="submit"
+                                id="summaryBtn"
+                                class="btn btn-success w-100 checkout-btn">
+
+                            <i class="fas fa-credit-card me-2"></i>
+
+                            Proceed to Checkout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+</form>
+
+@section Scripts {
+
+    <script>
+
+        function saveCheckedState() {
+
+            const checked = [];
+
+            document.querySelectorAll(".product-checkbox:checked")
+                .forEach(cb => {
+                    checked.push(cb.value);
+                });
+
+            sessionStorage.setItem(
+                "checkedItems",
+                JSON.stringify(checked)
+            );
+        }
+
+        function restoreCheckedState() {
+
+            const saved =
+                sessionStorage.getItem("checkedItems");
+
+            if (!saved) return;
+
+            const checkedIds = JSON.parse(saved);
+
+            document.querySelectorAll(".product-checkbox")
+                .forEach(cb => {
+
+                    if (checkedIds.includes(cb.value)) {
+                        cb.checked = true;
+                    }
+                });
+
+            updateSelectAllState();
+            updateTotal();
+        }
+
+        function updateSelectAllState() {
+
+            const checkboxes =
+                document.querySelectorAll(".product-checkbox");
+
+            const selectAll =
+                document.getElementById("selectAll");
+
+            if (!selectAll) return;
+
+            const checkedCount =
+                document.querySelectorAll(".product-checkbox:checked").length;
+
+            selectAll.checked =
+                checkedCount === checkboxes.length;
+
+            selectAll.indeterminate =
+                checkedCount > 0 &&
+                checkedCount < checkboxes.length;
+        }
+
+        function updateTotal() {
+
+            let total = 0;
+
+            document.querySelectorAll(".product-checkbox:checked")
+                .forEach(cb => {
+
+                    let row =
+                        cb.closest(".cart-item-row");
+
+                    let priceText =
+                        row.querySelector(".item-total")
+                            .innerText
+                            .replace("₹", "")
+                            .trim();
+
+                    let price = parseFloat(priceText);
+
+                    if (!isNaN(price)) {
+                        total += price;
+                    }
+                });
+
+            document.getElementById("txtOrderTotal")
+                .innerText = total.toFixed(2);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const selectAll =
+                document.getElementById("selectAll");
+
+            const checkboxes =
+                document.querySelectorAll(".product-checkbox");
+
+            const errorMsg =
+                document.getElementById("selectionError");
+
+            const summaryBtn =
+                document.getElementById("summaryBtn");
+
+            restoreCheckedState();
+
+            if (selectAll) {
+
+                selectAll.addEventListener("change", function () {
+
+                    const isChecked = this.checked;
+
+                    checkboxes.forEach(cb => {
+                        cb.checked = isChecked;
+                    });
+
+                    saveCheckedState();
+                    updateTotal();
+                    updateSelectAllState();
+
+                    if (errorMsg) {
+                        errorMsg.style.display = "none";
+                    }
+                });
+            }
+
+            checkboxes.forEach(cb => {
+
+                cb.addEventListener("change", function () {
+
+                    updateSelectAllState();
+                    saveCheckedState();
+                    updateTotal();
+
+                    const anyChecked =
+                        document.querySelectorAll(".product-checkbox:checked").length > 0;
+
+                    if (anyChecked && errorMsg) {
+                        errorMsg.style.display = "none";
+                    }
+                });
+            });
+
+            document.querySelectorAll("a[href*='plus'], a[href*='minus']")
+                .forEach(btn => {
+
+                    btn.addEventListener("click", function () {
+                        saveCheckedState();
+                    });
+                });
+
+            if (summaryBtn) {
+
+                summaryBtn.addEventListener("click", function (e) {
+
+                    const selected =
+                        document.querySelectorAll(".product-checkbox:checked");
+
+                    if (selected.length === 0) {
+
+                        e.preventDefault();
+
+                        if (errorMsg) {
+
+                            errorMsg.style.display = "block";
+
+                            errorMsg.scrollIntoView({
+                                behavior: "smooth",
+                                block: "center"
+                            });
+                        }
+
+                        return;
+                    }
+
+                    sessionStorage.removeItem("checkedItems");
+                });
+            }
+        });
+
+    </script>
+
+} *@
+
+
+
+
+
+
+
+@model Dripyard.Models.ViewModels.ShoppingCartVM
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<style>
+
+    body {
+        background: #f5f6fa;
+    }
+
+    .cart-wrapper {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .cart-card {
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        background: #fff;
+    }
+
+    .cart-header {
+        background: #212529;
+        color: white;
+        padding: 22px 30px;
+    }
+
+        .cart-header h3 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+    .continue-btn {
+        border-radius: 50px;
+        padding: 10px 18px;
+        font-weight: 600;
+    }
+
+    .cart-item {
+        padding: 28px;
+        transition: 0.3s;
+        border-bottom: 1px solid #ececec;
+    }
+
+        .cart-item:hover {
+            background: #fafafa;
+        }
+
+    .cart-img-box {
+        width: 130px;
+        height: 130px;
+        border-radius: 18px;
+        background: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .cart-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .price-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 15px;
+        border-radius: 50px;
+        background: #f4f6f9;
+        margin-top: 10px;
+    }
+
+    .qty-badge {
+        background: #212529;
+        color: white;
+        border-radius: 30px;
+        padding: 4px 12px;
+        font-size: 14px;
+    }
+
+    .item-total {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #198754;
+        margin: 0;
+    }
+
+    .action-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: 0.25s;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+    .summary-card {
+        border-radius: 20px;
+        background: #f8f9fc;
+        padding: 28px;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    .summary-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .total-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 22px;
+        border-radius: 18px;
+        background: white;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .checkout-btn {
+        border-radius: 14px;
+        padding: 14px;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: .3px;
+    }
+
+    .select-all-box {
+        background: #f8f9fa;
+        padding: 18px 28px;
+        border-bottom: 1px solid #ececec;
+    }
+
+    .empty-cart {
+        padding: 80px 20px;
+    }
+
+        .empty-cart i {
+            font-size: 70px;
+            opacity: .5;
+        }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    @@media(max-width:768px) {
+
+        .cart-item {
+            padding: 20px;
+        }
+
+        .cart-img-box {
+            width: 100px;
+            height: 100px;
+            margin: auto;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+        }
+
+        .summary-card {
+            margin-top: 20px;
+        }
+    }
+
+</style>
+
+<form method="post"
+      asp-action="SummarySelectedProducts"
+      asp-controller="Cart">
+
+    @Html.AntiForgeryToken()
+
+    <div class="container cart-wrapper">
+
+        <div class="cart-card">
+
+            <!-- HEADER -->
+
+            <div class="cart-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <h3>
+                    <i class="fa fa-shopping-cart me-2"></i>
+                    Shopping Cart
+                </h3>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-light continue-btn">
+
+                    <i class="fa fa-arrow-left me-2"></i>
+                    Continue Shopping
+                </a>
+
+            </div>
+
+            @if (Model.ListCart.Count() > 0)
+            {
+                <div class="select-all-box">
+
+                    <div class="form-check">
+
+                        <input type="checkbox"
+                               id="selectAll"
+                               class="form-check-input" />
+
+                        <label class="form-check-label fw-bold ms-2">
+
+                            Select All Products
+
+                        </label>
+
+                    </div>
+
+                </div>
+            }
+
+            @if (Model.ListCart.Count() == 0)
+            {
+                <div class="empty-cart text-center">
+
+                    <i class="fas fa-shopping-cart text-muted"></i>
+
+                    <h3 class="mt-4 fw-bold">
+                        Your cart is empty
+                    </h3>
+
+                    <p class="text-muted">
+                        Add products to continue shopping.
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-dark rounded-pill px-4 mt-3">
+
+                        Start Shopping
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="row g-0">
+
+                    <!-- PRODUCTS -->
+
+                    <div class="col-lg-8">
+
+                        @foreach (var list in Model.ListCart)
+                        {
+                            <div class="cart-item cart-item-row">
+
+                                <div class="row align-items-center">
+
+                                    <!-- LEFT -->
+
+                                    <div class="col-md-2 text-center mb-3 mb-md-0">
+
+                                        <input type="checkbox"
+                                               class="product-checkbox form-check-input"
+                                               name="selectedProducts"
+                                               value="@list.Id" />
+
+                                    </div>
+
+                                    <!-- IMAGE -->
+
+                                    <div class="col-md-3 text-center mb-3 mb-md-0">
+
+                                        <div class="cart-img-box mx-auto">
+
+                                            <img src="@list.Product.ImageUrl"
+                                                 class="cart-img"
+                                                 alt="@list.Product.Name" />
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- INFO -->
+
+                                    <div class="col-md-4">
+
+                                        <div class="product-title">
+                                            @list.Product.Name
+                                        </div>
+
+                                        @if (!string.IsNullOrEmpty(list.SelectedSize))
+                                        {
+                                            <div class="mb-1">
+                                                <span style="display:inline-block; background:#5a3f9e; color:#fff; border-radius:6px; padding:2px 10px; font-size:0.82rem; font-weight:600; letter-spacing:0.5px;">
+                                                    Size: @list.SelectedSize
+                                                </span>
+                                            </div>
+                                        }
+
+                                        <div class="price-box">
+
+                                            <span>
+                                                ₹ @list.Price
+                                            </span>
+
+                                            <span class="qty-badge">
+                                                Qty : @list.Count
+                                            </span>
+
+                                        </div>
+
+                                        <p class="item-total mt-3">
+                                            ₹ @(list.Price* list.Count)
+                                        </p>
+
+                                    </div>
+
+                                    <!-- BUTTONS -->
+
+                                    <div class="col-md-3">
+
+                                        <div class="d-flex justify-content-md-end justify-content-center gap-2 mt-3 mt-md-0">
+
+                                            <a asp-action="minus"
+                                               asp-route-id="@list.Id"
+                                               class="btn btn-primary action-btn">
+
+                                                <i class="fas fa-minus"></i>
+
+                                            </a>
+
+                                            <a asp-action="plus"
+                                               asp-route-id="@list.Id"
+                                               class="btn btn-primary action-btn">
+
+                                                <i class="fas fa-plus"></i>
+
+                                            </a>
+
+                                            <a asp-action="delete"
+                                               asp-route-id="@list.Id"
+                                               class="btn btn-danger action-btn">
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- SUMMARY -->
+
+                    <div class="col-lg-4">
+
+                        <div class="summary-card h-100">
+
+                            <div class="summary-title">
+                                Order Summary
+                            </div>
+
+                            <div class="total-box">
+
+                                <div>
+
+                                    <div class="text-muted">
+                                        Total Amount
+                                    </div>
+
+                                    <h4 class="fw-bold mb-0">
+                                        ₹ <span id="txtOrderTotal">
+                                            @Model.OrderHeader.OrderTotal
+                                        </span>
+                                    </h4>
+
+                                </div>
+
+                                <i class="fas fa-wallet fa-2x text-success"></i>
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <div class="d-flex justify-content-between mb-2">
+
+                                    <span class="text-muted">
+                                        Delivery
+                                    </span>
+
+                                    <span class="fw-semibold text-success">
+                                        FREE
+                                    </span>
+
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+
+                                    <span class="text-muted">
+                                        Estimated Delivery
+                                    </span>
+
+                                    <span class="fw-semibold">
+                                        7-14 Days
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <p id="selectionError"
+                               class="text-danger text-center"
+                               style="display:none;">
+
+                                Please select at least one product!
+
+                            </p>
+
+                            <button type="submit"
+                                    id="summaryBtn"
+                                    class="btn btn-success w-100 checkout-btn">
+
+                                <i class="fas fa-credit-card me-2"></i>
+
+                                Proceed to Checkout
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</form>
+
+@section Scripts {
+
+    <script>
+
+        function saveCheckedState() {
+
+            const checked = [];
+
+            document.querySelectorAll(".product-checkbox:checked")
+                .forEach(cb => {
+                    checked.push(cb.value);
+                });
+
+            sessionStorage.setItem(
+                "checkedItems",
+                JSON.stringify(checked)
+            );
+        }
+
+        function restoreCheckedState() {
+
+            const saved =
+                sessionStorage.getItem("checkedItems");
+
+            if (!saved) return;
+
+            const checkedIds = JSON.parse(saved);
+
+            document.querySelectorAll(".product-checkbox")
+                .forEach(cb => {
+
+                    if (checkedIds.includes(cb.value)) {
+                        cb.checked = true;
+                    }
+                });
+
+            updateSelectAllState();
+            updateTotal();
+        }
+
+        function updateSelectAllState() {
+
+            const checkboxes =
+                document.querySelectorAll(".product-checkbox");
+
+            const selectAll =
+                document.getElementById("selectAll");
+
+            if (!selectAll) return;
+
+            const checkedCount =
+                document.querySelectorAll(".product-checkbox:checked").length;
+
+            selectAll.checked =
+                checkedCount === checkboxes.length;
+
+            selectAll.indeterminate =
+                checkedCount > 0 &&
+                checkedCount < checkboxes.length;
+        }
+
+        function updateTotal() {
+
+            let total = 0;
+
+            document.querySelectorAll(".product-checkbox:checked")
+                .forEach(cb => {
+
+                    let row =
+                        cb.closest(".cart-item-row");
+
+                    let priceText =
+                        row.querySelector(".item-total")
+                            .innerText
+                            .replace("₹", "")
+                            .trim();
+
+                    let price = parseFloat(priceText);
+
+                    if (!isNaN(price)) {
+                        total += price;
+                    }
+                });
+
+            document.getElementById("txtOrderTotal")
+                .innerText = total.toFixed(2);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const selectAll =
+                document.getElementById("selectAll");
+
+            const checkboxes =
+                document.querySelectorAll(".product-checkbox");
+
+            const errorMsg =
+                document.getElementById("selectionError");
+
+            const summaryBtn =
+                document.getElementById("summaryBtn");
+
+            restoreCheckedState();
+
+            if (selectAll) {
+
+                selectAll.addEventListener("change", function () {
+
+                    const isChecked = this.checked;
+
+                    checkboxes.forEach(cb => {
+                        cb.checked = isChecked;
+                    });
+
+                    saveCheckedState();
+                    updateTotal();
+                    updateSelectAllState();
+
+                    if (errorMsg) {
+                        errorMsg.style.display = "none";
+                    }
+                });
+            }
+
+            checkboxes.forEach(cb => {
+
+                cb.addEventListener("change", function () {
+
+                    updateSelectAllState();
+                    saveCheckedState();
+                    updateTotal();
+
+                    const anyChecked =
+                        document.querySelectorAll(".product-checkbox:checked").length > 0;
+
+                    if (anyChecked && errorMsg) {
+                        errorMsg.style.display = "none";
+                    }
+                });
+            });
+
+            document.querySelectorAll("a[href*='plus'], a[href*='minus']")
+                .forEach(btn => {
+
+                    btn.addEventListener("click", function () {
+                        saveCheckedState();
+                    });
+                });
+
+            if (summaryBtn) {
+
+                summaryBtn.addEventListener("click", function (e) {
+
+                    const selected =
+                        document.querySelectorAll(".product-checkbox:checked");
+
+                    if (selected.length === 0) {
+
+                        e.preventDefault();
+
+                        if (errorMsg) {
+
+                            errorMsg.style.display = "block";
+
+                            errorMsg.scrollIntoView({
+                                behavior: "smooth",
+                                block: "center"
+                            });
+                        }
+
+                        return;
+                    }
+
+                    sessionStorage.removeItem("checkedItems");
+                });
+            }
+        });
+
+    </script>
+
+}

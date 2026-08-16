@@ -1,0 +1,213 @@
+@model Dripyard.Models.ViewModels.ProductVM
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Upsert";
+    var title = Model.Product.Id != 0 ? "Edit Product" : "Add Product";
+
+    // Serialise the map so JS can use it without extra AJAX calls
+    var sizeTypeMapJson = JsonSerializer.Serialize(Model.CategorySizeTypeMap ?? new Dictionary<int, string>());
+
+    // Determine what size panel should be shown on page load (for Edit)
+    string initialSizeType = null;
+    if (Model.Product.CategoryId != 0 && Model.CategorySizeTypeMap != null)
+        Model.CategorySizeTypeMap.TryGetValue(Model.Product.CategoryId, out initialSizeType);
+}
+
+<h2 class="text-primary border-bottom">@title</h2>
+<div class="row">
+    <div class="col-6">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @if (Model.Product.Id != 0)
+            {
+                <input type="hidden" asp-for="@Model.Product.Id" />
+            }
+
+            <div class="form-group">
+                <label asp-for="Product.Name"></label>
+                <input asp-for="Product.Name" class="form-control" />
+                <span asp-validation-for="Product.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.Description"></label>
+                <textarea asp-for="Product.Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Product.Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.MRP"></label>
+                <input asp-for="Product.MRP" class="form-control" />
+                <span asp-validation-for="Product.MRP" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.Price"></label>
+                <input asp-for="Product.Price" class="form-control" />
+                <span asp-validation-for="Product.Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.Price50"></label>
+                <input asp-for="Product.Price50" class="form-control" />
+                <span asp-validation-for="Product.Price50" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.Price100"></label>
+                <input asp-for="Product.Price100" class="form-control" />
+                <span asp-validation-for="Product.Price100" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.ImageUrl"></label>
+                <input type="file" name="files" id="imageId" class="form-control" />
+            </div>
+
+            
+            <div class="form-group">
+                <label asp-for="Product.CategoryId"></label>
+                <select asp-for="Product.CategoryId"
+                        asp-items="@Model.CategoryList"
+                        class="form-control"
+                        id="categorySelect">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
+            </div>
+
+            
+            <div class="form-group" id="clothesSizeGroup" style="display:none;">
+                <label for="clothesSizeSelect">Size</label>
+                <select id="clothesSizeSelect" name="Product.Size" class="form-control">
+                    <option value="">-- Select Size --</option>
+                    <option value="XS" selected="@(Model.Product.Size == "XS")">XS</option>
+                    <option value="S" selected="@(Model.Product.Size == "S")">S</option>
+                    <option value="M" selected="@(Model.Product.Size == "M")">M</option>
+                    <option value="L" selected="@(Model.Product.Size == "L")">L</option>
+                    <option value="XL" selected="@(Model.Product.Size == "XL")">XL</option>
+                    <option value="XXL" selected="@(Model.Product.Size == "XXL")">XXL</option>
+                </select>
+            </div>
+
+            
+            <div class="form-group" id="shoesSizeGroup" style="display:none;">
+                <label for="shoesSizeSelect">Shoe Size</label>
+                <select id="shoesSizeSelect" name="Product.Size" class="form-control">
+                    <option value="">-- Select Shoe Size --</option>
+                    @foreach (var s in new[] { "5","6","7","8","9","10","11","12" })
+                    {
+                        <option value="@s" selected="@(Model.Product.Size == s)">@s</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Product.BrandId"></label>
+                <select asp-for="Product.BrandId" asp-items="@Model.BrandList" class="form-control">
+                    <option value="">Select Brand</option>
+                </select>
+                <span asp-validation-for="Product.BrandId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                @if (Model.Product.Id != 0)
+                {
+                    <partial name="_EditAndBackToListButtons" />
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col">
+                            <button type="submit" class="btn btn-success form-control" onclick="return ValData()">Save</button>
+                        </div>
+                        <div class="col">
+                            <a asp-action="Index" class="btn btn-info form-control">Back To List</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </form>
+    </div>
+
+    <div class="col-6">
+        @if (Model.Product.ImageUrl != null)
+        {
+            <img src="@Model.Product.ImageUrl" class="img-fluid" />
+        }
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.tiny.cloud/1/gz2tcdq91xlo90y6xbaoyn6v46049zk6u4qxkmqs27ldjkae/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+
+    <script>
+        // ---- TinyMCE ----
+        function ValData() {
+            if (document.getElementById("imageId").value === "") {
+                swal("Error", "Please Select Image!!", "error");
+                return false;
+            }
+            return true;
+        }
+
+        tinymce.init({
+            selector: "textarea",
+            plugins: 'table',
+            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright | table',
+            menubar: 'table file format edit',
+            height: 300
+        });
+
+        // ---- Size dropdown logic ----
+        // Map of CategoryId (number) → "clothes" | "shoes"
+        var categorySizeTypeMap = @Html.Raw(sizeTypeMapJson);
+
+        function updateSizeDropdowns(categoryId) {
+            var sizeType = categorySizeTypeMap[categoryId] || null;
+
+            var $clothesGroup = $("#clothesSizeGroup");
+            var $shoesGroup   = $("#shoesSizeGroup");
+
+            if (sizeType === "clothes") {
+                $clothesGroup.show();
+                $shoesGroup.hide();
+                // Disable the hidden select so its value is not submitted
+                $("#shoesSizeSelect").prop("disabled", true);
+                $("#clothesSizeSelect").prop("disabled", false);
+            } else if (sizeType === "shoes") {
+                $shoesGroup.show();
+                $clothesGroup.hide();
+                $("#clothesSizeSelect").prop("disabled", true);
+                $("#shoesSizeSelect").prop("disabled", false);
+            } else {
+                $clothesGroup.hide();
+                $shoesGroup.hide();
+                $("#clothesSizeSelect").prop("disabled", true);
+                $("#shoesSizeSelect").prop("disabled", true);
+            }
+        }
+
+        $(document).ready(function () {
+            // On category change
+            $("#categorySelect").on("change", function () {
+                var catId = parseInt($(this).val(), 10);
+                updateSizeDropdowns(catId);
+            });
+
+            // On page load (Edit mode) – restore the correct panel
+            var initialSizeType = "@initialSizeType";
+            var initialCatId = parseInt($("#categorySelect").val(), 10);
+            if (initialCatId) {
+                updateSizeDropdowns(initialCatId);
+            } else {
+                // No category selected yet – disable both size selects
+                $("#clothesSizeSelect").prop("disabled", true);
+                $("#shoesSizeSelect").prop("disabled", true);
+            }
+        });
+    </script>
+}

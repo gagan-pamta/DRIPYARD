@@ -1,0 +1,336 @@
+﻿@model Dripyard.Models.ViewModels.ShoppingCartVM
+
+@using Microsoft.Extensions.Options
+@inject IOptions<Dripyard.Utility.StripeSetting> Stripe;
+
+@{
+    var orderTotalAmount = Model.OrderHeader.OrderTotal * 100;
+}
+
+<form method="post"
+      asp-action="Summary"
+      asp-controller="Order"
+      id="orderForm">
+
+    <br />
+
+    <div class="backgroundWhiteBorder">
+
+        <div class="container">
+
+            <div class="card">
+
+                <!-- HEADER -->
+                <div class="card-header bg-dark text-light ml-0 row container">
+
+                    <div class="col-6">
+                        <i class="fa fa-shopping-cart"></i>
+                        &nbsp; Order Summary
+                    </div>
+
+                    <div class="col-6 text-right">
+                        <a asp-action="Index"
+                           class="btn btn-outline-info btn-sm">
+
+                            Back to Cart
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body">
+
+                    <div class="container rounded p-2">
+
+                        <div class="row">
+
+                            <!-- SHIPPING DETAILS -->
+                            <div class="col-12 col-lg-6 pb-4">
+
+                                <div class="d-flex gap-2 mb-4">
+
+                                    <a asp-controller="Address"
+                                       asp-action="Index"
+                                       class="btn btn-outline-primary btn-sm mr-2">
+
+                                        <i class="fa fa-edit"></i>
+                                        Change Address
+                                    </a>
+
+                                    <a href="/Customer/Address/Upsert?getLocation=true"
+                                       class="btn btn-outline-success btn-sm">
+
+                                        <i class="fa fa-map-marker"></i>
+                                        Use Current Location
+                                    </a>
+
+                                </div>
+
+                                <h5 class="text-info border-bottom pb-2 mb-3">
+                                    Pickup Details
+                                </h5>
+
+                                <div class="row mb-2">
+                                    <div class="col-5 font-weight-bold">
+                                        Name
+                                    </div>
+
+                                    <div class="col-7">
+                                        @Model.OrderHeader.Name
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-5 font-weight-bold">
+                                        Phone
+                                    </div>
+
+                                    <div class="col-7">
+                                        @Model.OrderHeader.PhoneNumber
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-5 font-weight-bold">
+                                        Address
+                                    </div>
+
+                                    <div class="col-7">
+                                        @Model.OrderHeader.StreetAddress
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-5 font-weight-bold">
+                                        City
+                                    </div>
+
+                                    <div class="col-7">
+                                        @Model.OrderHeader.City
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-5 font-weight-bold">
+                                        State
+                                    </div>
+
+                                    <div class="col-7">
+                                        @Model.OrderHeader.State
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-5 font-weight-bold">
+                                        Postal Code
+                                    </div>
+
+                                    <div class="col-7">
+                                        @Model.OrderHeader.PostalCode
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- ORDER SUMMARY -->
+                            <div class="col-12 col-lg-6">
+
+                                <h5 class="text-info border-bottom pb-2 mb-3">
+                                    Order Summary
+                                </h5>
+
+                                <ul class="list-group mb-3">
+
+                                    @foreach (var item in Model.ListCart)
+                                    {
+                                        <input type="hidden"
+                                               name="selectedProducts"
+                                               value="@item.Id" />
+
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                                            <div>
+                                                <h6 class="mb-1">
+                                                    @item.Product.Name
+                                                </h6>
+
+                                                <small class="text-muted">
+                                                    Qty: @item.Count
+                                                </small>
+                                            </div>
+
+                                            <span class="font-weight-bold">
+                                                ₹ @(item.Price * item.Count)
+                                            </span>
+
+                                        </li>
+                                    }
+
+                                    <li class="list-group-item d-flex justify-content-between bg-light">
+
+                                        <strong class="text-success">Total</strong>
+
+                                        <strong class="text-success">
+                                            ₹ @Model.OrderHeader.OrderTotal
+                                        </strong>
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="card-footer">
+
+                    <div class="row">
+
+                        <div class="col-12 col-md-8 pt-2">
+
+                            <p style="color:maroon; font-size:14px;">
+
+                                Estimate Arrival Date:
+                                @DateTime.Now.AddDays(7).ToShortDateString()
+                                -
+                                @DateTime.Now.AddDays(14).ToShortDateString()
+
+                            </p>
+
+                        </div>
+
+                        <div class="col-12 col-md-4">
+
+                            <button type="button"
+                                    class="btn btn-success w-100"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#paymentModal">
+
+                                Place Order
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HIDDEN FIELDS -->
+
+    <input type="hidden" asp-for="OrderHeader.Name" />
+    <input type="hidden" asp-for="OrderHeader.PhoneNumber" />
+    <input type="hidden" asp-for="OrderHeader.StreetAddress" />
+    <input type="hidden" asp-for="OrderHeader.City" />
+    <input type="hidden" asp-for="OrderHeader.State" />
+    <input type="hidden" asp-for="OrderHeader.PostalCode" />
+
+</form>
+
+<!-- PAYMENT MODAL -->
+
+<div class="modal fade"
+     id="paymentModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Choose Payment Method
+                </h5>
+
+                <button type="button"
+                        class="btn text-danger fs-4"
+                        data-bs-dismiss="modal">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <!-- STRIPE BUTTON -->
+
+                <button type="button"
+                        class="btn btn-light border w-100 d-flex align-items-center justify-content-center"
+                        onclick="payWithStripe()">
+
+                    <span style="margin-right:10px;">
+                        Continue with
+                    </span>
+
+                    <img src="https://cdn.worldvectorlogo.com/logos/stripe-4.svg"
+                         style="height:20px;" />
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://checkout.stripe.com/checkout.js"></script>
+
+<script>
+
+    function payWithStripe() {
+
+    var handler = StripeCheckout.configure({
+
+    key: '@Stripe.Value.PublishableKey',
+
+    locale: 'auto',
+
+    image: 'https://stripe.com/img/documentation/checkout/marketplace.png',
+
+    token: function (token) {
+         let form = document.getElementById("orderForm");
+
+         // ✅ SAHI TAREEKA: Naya element create karke append karna
+         let hiddenInput = document.createElement("input");
+         hiddenInput.setAttribute("type", "hidden");
+         hiddenInput.setAttribute("name", "stripeToken");
+         hiddenInput.setAttribute("value", token.id);
+         form.appendChild(hiddenInput);
+
+         form.submit();
+     }
+    });
+
+    handler.open({
+
+    name: 'Dripyard',
+
+    description: 'Order Payment',
+
+    amount: @orderTotalAmount
+
+    });
+    }
+
+</script>
